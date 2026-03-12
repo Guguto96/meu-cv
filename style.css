@@ -1,0 +1,180 @@
+:root {
+    --bg: #ffffff;
+    --side-bg: #fafafa;
+    --accent: #111111;
+    --text-primary: #1a1a1a;
+    --text-secondary: #555555;
+    --border: #eeeeee;
+    --spacing: 2.5rem;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* NAVEGAÇÃO */
+.top-nav {
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+}
+
+.nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.brand { font-weight: 800; font-size: 1.2rem; letter-spacing: -1px; }
+.brand span { color: #ccc; }
+.nav-links a { text-decoration: none; color: var(--text-secondary); margin-left: 2rem; font-size: 0.85rem; font-weight: 600; transition: 0.3s; }
+.nav-links a:hover { color: var(--accent); }
+
+/* LAYOUT */
+.main-wrapper { max-width: 1200px; margin: 0 auto; display: flex; }
+
+/* ASIDE */
+.info-column {
+    width: 360px;
+    background-color: var(--side-bg);
+    padding: var(--spacing);
+    border-right: 1px solid var(--border);
+    min-height: calc(100vh - 80px);
+}
+
+.sticky-content { position: sticky; top: 120px; }
+
+/* FOTO REDONDA */
+.profile-img-container {
+    width: 110px;
+    height: 110px;
+    margin-bottom: 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+}
+
+.profile-pic { width: 100%; height: 100%; object-fit: cover; }
+
+.profile-header h1 { font-size: 1.8rem; line-height: 1.1; margin-bottom: 0.5rem; letter-spacing: -1px; }
+.role { color: var(--text-secondary); font-size: 0.9rem; font-weight: 600; margin-bottom: 2.5rem; }
+
+.contact-block { margin-bottom: 2.5rem; }
+.c-item { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; font-size: 0.85rem; }
+.c-item i { color: #aaa; width: 14px; text-align: center; }
+.c-item a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: 0.2s; }
+.c-item a:hover { border-bottom: 1px solid var(--accent); }
+
+.languages-section h3 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: #999; margin-bottom: 1.2rem; }
+.lang-item { margin-bottom: 0.8rem; font-size: 0.8rem; font-weight: 500; }
+.level-bar { width: 100%; height: 4px; background: #eee; border-radius: 2px; margin-top: 4px; }
+.level-bar .fill { height: 100%; background: var(--accent); border-radius: 2px; }
+
+/* CONTEÚDO PRINCIPAL */
+.content-column { flex: 1; padding: var(--spacing) 4rem; }
+.content-section { margin-bottom: 4rem; }
+.title-decoration { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; color: #bbb; margin-bottom: 2rem; border-left: 3px solid var(--accent); padding-left: 10px; }
+.summary-text { font-size: 1.1rem; color: var(--text-secondary); max-width: 650px; }
+
+/* CARDS DE EXPERIÊNCIA */
+.experience-card { margin-bottom: 2.5rem; }
+.card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+.date-tag { font-size: 0.65rem; background: var(--accent); color: white; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
+.sub-title { font-weight: 700; font-size: 0.9rem; color: #777; margin-bottom: 0.5rem; }
+
+/* FLIP CARDS */
+.skills-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    perspective: 1000px;
+}
+
+.flip-card { height: 180px; cursor: pointer; outline: none; }
+.flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+.flip-card:hover .flip-card-inner, .flip-card:focus .flip-card-inner { transform: rotateY(180deg); }
+
+.flip-card-front, .flip-card-back {
+    position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    border-radius: 12px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1rem;
+}
+
+.flip-card-front { background: var(--white); }
+.flip-card-front i { margin-bottom: 10px; color: #ddd; }
+.flip-card-front h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+
+.flip-card-back { background: var(--accent); color: var(--white); transform: rotateY(180deg); }
+.flip-card-back ul { list-style: none; font-size: 0.8rem; text-align: center; }
+.flip-card-back ul li { margin-bottom: 4px; opacity: 0.9; }
+
+/* FOOTER */
+.minimal-footer { text-align: center; padding: 3rem; border-top: 1px solid var(--border); color: #ccc; font-size: 0.75rem; }
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+    .main-wrapper { flex-direction: column; }
+    .info-column { width: 100%; border-right: none; min-height: auto; }
+    .content-column { padding: 2rem; }
+    .nav-links { display: none; }
+}
+
+/* Efeito de Link Ativo */
+.nav-links a {
+    position: relative;
+    padding: 5px 0;
+    transition: all 0.3s ease;
+}
+
+.nav-links a.active {
+    color: var(--accent) !important;
+    font-weight: 800;
+}
+
+/* Linha animada embaixo do botão ativo */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* Efeito de Pulsar no botão ao clicar */
+.nav-item:active {
+    transform: scale(0.95);
+}
+
+
+.course-icon i {
+    color: var(--accent);
+    opacity: 0.8;
+    font-size: 1.4rem;
+}
+
+.course-item:hover .course-icon i {
+    opacity: 1;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
